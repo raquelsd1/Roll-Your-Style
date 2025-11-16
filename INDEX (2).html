@@ -1,0 +1,159 @@
+<html lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style>
+<!--
+*
+	{box-sizing:border-box}
+body
+	{font-family:Arial,sans-serif;
+	background:#f3f3f3;
+	display:flex;
+	flex-direction:column;
+	align-items:center;
+	justify-content:flex-start;
+	min-height:100vh;
+	margin:0;
+	padding:20px}
+#app
+	{max-width:420px;
+	width:100%;
+	text-align:center;
+	background:#ffffff;
+	border-radius:16px;
+	padding:20px 18px 24px;
+	box-shadow:0 6px 18px rgba(0,0,0,0.12)}
+h1
+	{margin:0 0 6px;
+	font-size:26px}
+.subtitle
+	{margin:0 0 16px;
+	font-size:14px;
+	color:#555}
+.die-wrapper
+	{display:flex;
+	flex-direction:column;
+	align-items:center;
+	margin-bottom:10px}
+.die-label
+	{font-size:13px;
+	color:#555}
+.die
+	{width:120px;
+	height:120px;
+	background:white;
+	border-radius:24px;
+	border:4px solid #000;
+	display:flex;
+	align-items:center;
+	justify-content:center;
+	font-size:64px;
+	font-weight:bold;
+	margin:4px auto 12px;
+	box-shadow:0 4px 10px rgba(0,0,0,0.18)}
+button
+	{padding:10px 22px;
+	margin:8px 4px 14px;
+	border-radius:999px;
+	border:none;
+	background:#333;
+	color:white;
+	font-size:16px;
+	font-weight:600;
+	box-shadow:0 3px 8px rgba(0,0,0,0.2)}
+button:hover
+	{opacity:0.95}
+button:active
+	{box-shadow:0 2px 6px rgba(0,0,0,0.18)}
+#style-name
+	{font-size:20px;
+	font-weight:bold;
+	margin-top:4px}
+#style-description
+	{font-size:14px;
+	margin:4px 0 14px;
+	color:#444}
+.card
+	{width:100%;
+	max-width:360px;
+	height:210px;
+	margin:0 auto}
+.card-inner
+	{width:100%;
+	height:100%}
+.card-face
+	{width:100%;
+	height:100%;
+	background:white;
+	border-radius:16px;
+	box-shadow:0 4px 12px rgba(0,0,0,0.16);
+	padding:16px 16px 14px;
+	display:flex;
+	flex-direction:column;
+	align-items:center;
+	justify-content:flex-start;
+	text-align:center;
+	font-size:14px}
+.card-number
+	{margin-top:4px;
+	margin-bottom:8px;
+	font-size:22px;
+	font-weight:bold}
+.card-tag
+	{font-size:11px;
+	text-transform:uppercase;
+	letter-spacing:0.08em;
+	color:#777;
+	margin-bottom:6px}
+.card-text
+	{padding:4px 4px 0;
+	text-align:center;
+	font-size:14px;
+	line-height:1.35;
+	flex:1;
+	display:flex;
+	align-items:center;
+	justify-content:center}
+.card-footer
+	{font-size:11px;
+	color:#777;
+	margin-top:6px}
+#hint
+	{font-size:12px;
+	margin-top:10px;
+	color:#555}
+-->
+</style>
+</head>
+<body>
+<div id="app">
+<h1>Leadership Dice</h1>
+<p class="subtitle">Roll the die to discover a leadership style, then flip the card to reflect on how it works.</p>
+<div class="die-wrapper">
+<div class="die-label">Tap the button to roll</div>
+<div class="die" id="die" aria-label="Dice showing a number">?</div>
+<button id="roll-btn">Roll the Die</button> </div>
+<div id="style-name"></div>
+<div id="style-description"></div>
+<div class="card" id="card">
+<div class="card-inner">
+<div class="card-face card-front" id="card-front">
+<div class="card-tag">Scenario</div>
+<div class="card-number" id="card-number-front">#?</div>
+<div class="card-text" id="card-front-text">Roll the die to get a leadership scenario.</div>
+<div class="card-footer">Tap to flip for tips.</div>
+</div>
+<div class="card-face card-back" id="card-back">
+<div class="card-tag">Reflection / Tips</div>
+<div class="card-number" id="card-number-back">#?</div>
+<div class="card-text" id="card-back-text">Flip back to see the scenario again.</div>
+<div class="card-footer">Think: When would this leadership style be effective?</div>
+</div>
+</div>
+</div>
+<div id="hint">Tip: Use this in class by having students act out the scenario in groups.</div>
+</div>
+<audio id="roll-sound" src="roll.mp3"></audio><audio id="flip-sound" src="flip.mp3">
+</audio>
+</body>
+</html>
